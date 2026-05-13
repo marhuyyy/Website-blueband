@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLUEBAND — Official Website</title>
+
+  <!-- Google Fonts: Bebas Neue (display) + Outfit (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome untuk ikon sosial media -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ============================================================
+       CSS VARIABLES — Ubah warna di sini untuk mengganti palet
+    ============================================================ */
+    :root {
+      --bg-dark:      #0A192F;   /* Midnight Navy — latar utama */
+      --bg-section:   #0D2137;   /* Sedikit lebih terang untuk section alternatif */
+      --primary:      #007BFF;   /* Electric Blue — aksen utama */
+      --accent:       #64FFDA;   /* Cyan — tombol & highlight */
+      --accent2:      #1E90FF;   /* Dodger Blue — gradient tengah */
+      --text-light:   #CCD6F6;   /* Teks utama */
+      --text-muted:   #8892B0;   /* Teks sekunder */
+      --card-bg:      #112240;   /* Latar kartu/grid */
+      --border:       rgba(100,255,218,0.12);
+      --glow:         0 0 30px rgba(0,123,255,0.35);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar kustom */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+    /* ============================================================
+       UTILITY CLASSES
+    ============================================================ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      letter-spacing: 2px;
+      line-height: 1;
+      color: #fff;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      margin: 16px 0 32px;
+      border-radius: 2px;
+    }
+
+    /* Fade-in on scroll */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      padding: 18px 0;
+      transition: background 0.4s, box-shadow 0.4s, padding 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(10, 25, 47, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+      padding: 12px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    /* Logo / nama band di nav */
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 3px;
+      color: #fff;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    /* Menu desktop */
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Hamburger mobile */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu overlay */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10,25,47,0.98);
+      z-index: 998;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      letter-spacing: 4px;
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated gradient mesh background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(0,123,255,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(100,255,218,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 90%, rgba(30,144,255,0.12) 0%, transparent 50%),
+        var(--bg-dark);
+    }
+
+    /* Grid geomtrik dekoratif */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,123,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,123,255,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    }
+
+    /* Orb glow animasi */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: floatOrb 8s ease-in-out infinite;
+    }
+    .hero-orb-1 {
+      width: 400px; height: 400px;
+      background: rgba(0,123,255,0.15);
+      top: -100px; right: -100px;
+      animation-delay: 0s;
+    }
+    .hero-orb-2 {
+      width: 300px; height: 300px;
+      background: rgba(100,255,218,0.08);
+      bottom: 0; left: 10%;
+      animation-delay: -4s;
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Badge kecil di atas nama band */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(100,255,218,0.08);
+      border: 1px solid rgba(100,255,218,0.25);
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+      animation: fadeDown 0.8s ease 0.2s both;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.5); }
+    }
+
+    /* Nama band — mega title */
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 14vw, 11rem);
+      line-height: 0.88;
+      letter-spacing: 6px;
+      color: #fff;
+      animation: fadeDown 0.8s ease 0.4s both;
+    }
+    .hero-title .highlight {
+      -webkit-text-stroke: 2px var(--accent);
+      color: transparent;
+    }
+
+    /* Tagline */
+    .hero-tagline {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-top: 20px;
+      max-width: 480px;
+      line-height: 1.6;
+      animation: fadeDown 0.8s ease 0.6s both;
+    }
+
+    /* Tombol CTA */
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 40px;
+      animation: fadeDown 0.8s ease 0.8s both;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent2));
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 1px;
+      padding: 14px 32px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 0 20px rgba(0,123,255,0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0,123,255,0.6);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 1px;
+      padding: 14px 32px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s, transform 0.3s;
+    }
+    .btn-outline:hover {
+      background: rgba(100,255,218,0.1);
+      transform: translateY(-3px);
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      animation: fadeIn 1s ease 1.5s both;
+      z-index: 2;
+    }
+    .scroll-mouse {
+      width: 24px; height: 38px;
+      border: 2px solid var(--text-muted);
+      border-radius: 12px;
+      position: relative;
+    }
+    .scroll-mouse::after {
+      content: '';
+      position: absolute;
+      top: 6px; left: 50%;
+      transform: translateX(-50%);
+      width: 4px; height: 8px;
+      background: var(--accent);
+      border-radius: 2px;
+      animation: scrollDown 2s ease infinite;
+    }
+    @keyframes scrollDown {
+      0% { opacity: 1; top: 6px; }
+      100% { opacity: 0; top: 22px; }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ============================================================
+       SECTION SHARED
+    ============================================================ */
+    section {
+      padding: 100px 0;
+    }
+
+    /* ============================================================
+       TENTANG KAMI
+    ============================================================ */
+    #tentang {
+      background: var(--bg-section);
+      position: relative;
+      overflow: hidden;
+    }
+    #tentang::before {
+      content: 'ABOUT';
+      position: absolute;
+      right: -20px; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 16rem;
+      color: rgba(0,123,255,0.03);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .about-text p {
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .about-text p strong { color: var(--accent); font-weight: 600; }
+
+    /* Stats band */
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 36px;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .stat-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.6rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 4px;
+    }
+
+    /* Poster/visual sisi kanan about */
+    .about-visual {
+      position: relative;
+    }
+    .about-img-wrap {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+    }
+    .about-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(0.7);
+      transition: filter 0.4s;
+    }
+    .about-img-wrap:hover img { filter: saturate(1); }
+    .about-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,25,47,0.8) 0%, transparent 60%);
+    }
+    /* Placeholder kalau tidak ada foto */
+    .about-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      gap: 12px;
+    }
+    .about-placeholder i { font-size: 3rem; color: var(--primary); opacity: 0.5; }
+
+    /* Decorative border */
+    .about-visual::before {
+      content: '';
+      position: absolute;
+      top: 20px; left: 20px; right: -20px; bottom: -20px;
+      border: 1px solid rgba(0,123,255,0.2);
+      border-radius: 8px;
+      z-index: 0;
+    }
+    .about-img-wrap { position: relative; z-index: 1; }
+
+    /* ============================================================
+       ANGGOTA BAND
+    ============================================================ */
+    #anggota {
+      background: var(--bg-dark);
+    }
+    .members-header { text-align: center; margin-bottom: 60px; }
+    .members-header .section-divider { margin: 16px auto 0; }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+    }
+
+    /* Kartu anggota */
+    .member-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+      cursor: default;
+    }
+    .member-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      box-shadow: var(--glow);
+    }
+    .member-photo {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #0d2a50, #0a192f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .member-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(0.8);
+      transition: filter 0.4s, transform 0.4s;
+    }
+    .member-card:hover .member-photo img {
+      filter: saturate(1);
+      transform: scale(1.04);
+    }
+    /* Placeholder foto anggota */
+    .member-avatar-placeholder {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, var(--primary), var(--accent2));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: #fff;
+    }
+    /* Overlay gradient foto anggota */
+    .member-photo::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 50%;
+      background: linear-gradient(to top, var(--card-bg), transparent);
+    }
+    .member-info {
+      padding: 20px;
+      text-align: center;
+    }
+    .member-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+    .member-role {
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .member-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       MERCHANDISE
+    ============================================================ */
+    #merchandise {
+      background: var(--bg-section);
+      position: relative;
+      overflow: hidden;
+    }
+    #merchandise::before {
+      content: 'MERCH';
+      position: absolute;
+      left: -20px; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 16rem;
+      color: rgba(0,123,255,0.03);
+      pointer-events: none;
+    }
+    .merch-header { margin-bottom: 56px; }
+
+    .merch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    /* Kartu produk merchandise */
+    .merch-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+    }
+    .merch-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(100,255,218,0.4);
+      box-shadow: 0 12px 40px rgba(0,123,255,0.2);
+    }
+    .merch-img {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #0d2a50 0%, #091a30 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .merch-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    /* Placeholder merch icon */
+    .merch-icon-placeholder {
+      font-size: 4rem;
+      color: rgba(0,123,255,0.3);
+    }
+
+    /* Badge "New" / "Limited" */
+    .merch-badge {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+    .merch-badge.limited { background: #e63946; }
+
+    /* QR overlay saat hover */
+    .merch-qr-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,25,47,0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+    .merch-card:hover .merch-qr-overlay { opacity: 1; }
+    .merch-qr-overlay img {
+      width: 120px; height: 120px;
+      border: 3px solid var(--accent);
+      border-radius: 6px;
+    }
+    .merch-qr-overlay span {
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .merch-info {
+      padding: 18px 20px;
+    }
+    .merch-name {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+    }
+    .merch-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+    .merch-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .merch-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+    .merch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0,123,255,0.15);
+      border: 1px solid rgba(0,123,255,0.4);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 7px 14px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+    }
+    .merch-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* ============================================================
+       KONTAK & SOSIAL MEDIA
+    ============================================================ */
+    #kontak {
+      background: var(--bg-dark);
+      text-align: center;
+    }
+    .contact-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .contact-inner .section-divider { margin: 16px auto 28px; }
+
+    .contact-desc {
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    /* Tombol WhatsApp */
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 16px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+    }
+    .whatsapp-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+    }
+    .whatsapp-btn i { font-size: 20px; }
+
+    /* Divider teks OR */
+    .contact-or {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--text-muted);
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin: 36px 0;
+    }
+    .contact-or::before, .contact-or::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Ikon sosial media */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    .social-link {
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 20px;
+      text-decoration: none;
+      transition: border-color 0.3s, color 0.3s, background 0.3s, transform 0.3s;
+    }
+    .social-link:hover {
+      color: #fff;
+      transform: translateY(-4px);
+    }
+    .social-link.instagram:hover { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); border-color: transparent; }
+    .social-link.tiktok:hover { background: #000; border-color: #69C9D0; color: #69C9D0; }
+    .social-link.youtube:hover { background: #FF0000; border-color: transparent; }
+    .social-link.spotify:hover { background: #1DB954; border-color: transparent; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: rgba(0,0,0,0.3);
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 4px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .footer-logo span { color: var(--accent); }
+    footer p {
+      font-size: 12px;
+      color: var(--text-muted);
+      opacity: 0.5;
+    }
+
+    /* ============================================================
+       RESPONSIVE — Mobile
+    ============================================================ */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .about-visual { order: -1; }
+      .about-visual::before { display: none; }
+
+      .members-grid { grid-template-columns: repeat(2, 1fr); }
+      .merch-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .hero-cta { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .members-grid { grid-template-columns: 1fr 1fr; }
+      .merch-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGASI — Ubah href anchor sesuai id section
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <!-- EDIT: Ganti "AURORA VOID" dengan nama band kamu -->
+      <a href="#hero" class="nav-logo">BLUE<span>BAND</span></a>
+
+      <ul class="nav-links">
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#anggota">Anggota</a></li>
+        <li><a href="#merchandise">Merch</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+
+      <!-- Hamburger untuk mobile -->
+      <div class="hamburger" id="hamburger" aria-label="Menu" role="button">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#tentang" class="mobile-nav-link">Tentang</a>
+    <a href="#anggota" class="mobile-nav-link">Anggota</a>
+    <a href="#merchandise" class="mobile-nav-link">Merch</a>
+    <a href="#kontak" class="mobile-nav-link">Kontak</a>
+  </div>
+
+
+  <!-- ============================================================
+       HERO SECTION
+       EDIT: Ganti nama band, tagline, dan link "Dengarkan Sekarang"
+  ============================================================ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+
+    <div class="container hero-content">
+      <!-- Badge: genre/tahun aktif -->
+      <div class="hero-badge">Post-Rock · Indie Electronic · Est. 2019</div>
+
+      <!-- EDIT: Ganti nama band di bawah ini -->
+      <h1 class="hero-title">
+        BLUE<br/><span class="highlight">BAND</span>
+      </h1>
+
+      <!-- EDIT: Ganti tagline band -->
+      <p class="hero-tagline">
+        Musik adalah bahasa jiwa yang tak butuh terjemahan.<br/>
+        Kami hadir untuk membuat kamu merasakannya.
+      </p>
+
+      <!-- EDIT: Ganti href dengan link Spotify/YouTube/SoundCloud band kamu -->
+      <div class="hero-cta">
+        <a href="#" class="btn-primary" target="_blank">
+          <i class="fab fa-spotify"></i> Dengarkan Sekarang
+        </a>
+        <a href="#merchandise" class="btn-outline">
+          <i class="fas fa-shopping-bag"></i> Lihat Merch
+        </a>
+      </div>
+    </div>
+
+    <!-- Indikator scroll -->
+    <div class="scroll-indicator">
+      <div class="scroll-mouse"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       TENTANG KAMI
+       EDIT: Ganti narasi sejarah, foto band, dan statistik
+  ============================================================ -->
+  <section id="tentang">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Teks narasi kiri -->
+        <div class="about-text fade-in">
+          <p class="section-label">Tentang Kami</p>
+          <h2 class="section-title">Kami Bukan<br/>Sekadar Musik</h2>
+          <div class="section-divider"></div>
+
+          <!-- EDIT: Ganti paragraf di bawah ini dengan sejarah band kamu -->
+          <p>
+            <strong>BLUEBAND</strong> lahir di Jakarta pada tahun 2019 dari sebuah studio kecil di Kemang — tempat di mana empat jiwa bertemu dengan satu impian: menciptakan musik yang melampaui batas genre.
+          </p>
+          <p>
+            Memadukan elemen <strong>post-rock yang emosional</strong> dengan tekstur elektronik yang futuristik, kami telah merilis dua EP dan tampil di lebih dari 30 panggung di seluruh Pulau Jawa dan Bali.
+          </p>
+          <p>
+            Setiap nada yang kami mainkan adalah undangan — untuk merasakan, untuk melamun, dan untuk terhubung dengan sesuatu yang lebih besar dari diri sendiri.
+          </p>
+
+          <!-- Statistik band — EDIT: Ubah angka dan label -->
+          <div class="about-stats">
+            <div class="stat-card">
+              <div class="stat-number">30+</div>
+              <div class="stat-label">Konser Live</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">2</div>
+              <div class="stat-label">EP Dirilis</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">5K+</div>
+              <div class="stat-label">Penggemar</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">2019</div>
+              <div class="stat-label">Tahun Berdiri</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual / foto band kanan -->
+        <!-- EDIT: Ganti src="" dengan path foto band kamu, misal: src="foto-band.jpg" -->
+        <div class="about-visual fade-in">
+          <div class="about-img-wrap">
+            <!-- Jika foto tersedia, ganti placeholder di bawah dengan: <img src="FOTO_BAND_KAMU.jpg" alt="Aurora Void"> -->
+            <img src="img/foto-band.jpeg"
+              <i class="fas fa-music"></i>
+              <span>Masukkan foto band kamu di sini</span>
+              <small style="font-size:11px;color:#4a5568;">src="foto-band.jpg"</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ANGGOTA BAND
+       EDIT: Tambah/hapus kartu .member-card sesuai jumlah anggota
+  ============================================================ -->
+  <section id="anggota">
+    <div class="container">
+      <div class="members-header fade-in">
+        <p class="section-label">Band Members</p>
+        <h2 class="section-title">Kenali Kami</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="members-grid">
+
+        <!-- ANGGOTA 1 — EDIT: Ganti nama, instrumen, deskripsi, dan foto -->
+        <div class="member-card fade-in">
+          <div class="member-photo">
+            <!-- Ganti placeholder dengan: <img src="foto-vokalis.jpg" alt="Nama Vokalis"> -->
+            <img src="img/gitar dan vokal.jpg">
+          </div>
+          <div class="member-info">
+            <!-- EDIT: Ganti nama -->
+            <div class="member-name">RIFQI</div>
+            <!-- EDIT: Ganti instrumen/role -->
+            <div class="member-role">Vocals & Guitar</div>
+            <!-- EDIT: Ganti deskripsi singkat -->
+            <div class="member-desc">Energi di balik setiap penampilan. Ritme-nya tak tertaklukan, persisi tanpa batas.</div>
+          </div>
+        </div>
+
+        <!-- ANGGOTA 2 -->
+        <div class="member-card fade-in">
+          <div class="member-photo">
+      <img src="img/Drummer Stock Illustrations – 14,059 Drummer Stock Illustrations, Vectors & Clipart - Dreamstime.jpg">
+          </div>
+          <div class="member-info">
+            <div class="member-name">ALFI</div>
+            <div class="member-role">Drums</div>
+            <div class="member-desc">Penjaga ritme yang menjembatani dunia akustik dan elektronik dalam harmoni sempurna.</div>
+          </div>
+        </div>
+
+        <!-- ANGGOTA 3 -->
+        <div class="member-card fade-in">
+          <div class="member-photo">
+            <img src="img/download.jpg">
+          </div>
+          <div class="member-info">
+            <div class="member-name">REVA</div>
+            <div class="member-role">Vokalis</div>
+            <div class="member-desc">Jiwa di balik lirik-lirik penuh makna. Terinspirasi dari Radiohead hingga Sigur Rós.</div>
+          </div>
+        </div> 
+
+        <!-- ANGGOTA 4 -->
+        <div class="member-card fade-in">
+          <div class="member-photo">
+            <img src="img/Guitarist.jpg">
+          </div>
+          <div class="member-info">
+            <div class="member-name">Akbar</div>
+            <div class="member-role">Lead Guitar & FX</div>
+            <div class="member-desc">Tangan di balik landscape suara yang luas dan efek gitar yang sinematik.</div>
+          </div>
+        </div>
+
+      </div><!-- /members-grid -->
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       MERCHANDISE
+       EDIT: Tambah/edit kartu .merch-card sesuai produk kamu
+       QR Code: Ganti src="https://api.qrserver.com/..." dengan link pembayaran/katalog kamu
+       Contoh: https://api.qrserver.com/v1/create-qr-code/?data=https://linktr.ee/NAMABANDKAMU&size=200x200
+  ============================================================ -->
+  <section id="merchandise">
+    <div class="container">
+      <div class="merch-header fade-in">
+        <p class="section-label">Official Store</p>
+        <h2 class="section-title">Merchandise</h2>
+        <div class="section-divider"></div>
+        <p style="color:var(--text-muted);font-size:15px;margin-top:8px;">
+          Hover pada produk untuk melihat QR Code pembelian.
+        </p>
+      </div>
+
+      <div class="merch-grid">
+
+        <!-- PRODUK 1 — EDIT: Ganti nama, deskripsi, harga, link beli, dan QR Code -->
+        <div class="merch-card fade-in">
+          <div class="merch-img">
+            <!-- Ganti placeholder dengan: <img src="kaos-band.jpg" alt="Kaos"> -->
+            <img src="img/kaos BB V1.jpeg">
+
+            <!-- QR Code Overlay — EDIT: Ganti ?data= dengan URL tujuan (link WA/payment) -->
+            <div class="merch-qr-overlay">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?data=https://wa.me/6285811097377&size=200x200&color=64FFDA&bgcolor=0A192F" alt="QR Code Pembelian" />
+              <span>Scan untuk Beli</span>
+            </div>
+          </div>
+          <div class="merch-info">
+            <div class="merch-name">Kaos "BLUEBAND V1"</div>
+            <div class="merch-desc">Kaos premium oversized, bahan cotton combed 30s. Tersedia size S — XXL.</div>
+            <div class="merch-footer">
+              <!-- EDIT: Ganti harga -->
+              <div class="merch-price">Rp 195.000</div>
+              <!-- EDIT: Ganti href dengan link WA atau toko online kamu -->
+              <a href="https://wa.me/6285811097377?text=Halo%20saya%20ingin%20memesan%20Kaos%20BLUEBAND%20V1" class="merch-btn" target="_blank">
+                <i class="fas fa-shopping-cart"></i> Pesan
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUK 2 -->
+        <div class="merch-card fade-in">
+          <div class="merch-img">
+            <img src="img/bluebandXfast jkt.jpeg">
+            <span class="merch-badge limited">Limited</span>
+            <div class="merch-qr-overlay">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?data=https://wa.me/6285811097377&size=200x200&color=64FFDA&bgcolor=0A192F" alt="QR Code Pembelian" />
+              <span>Scan untuk Beli</span>
+            </div>
+          </div>
+          <div class="merch-info">
+            <div class="merch-name">Kaos BLUEBAND x S.M.P FEST </div>
+            <div class="merch-desc">Kaos premium boxy, bahan cotton combed 30s edisi terbatas. Tersedia size S — XXL.</div>
+            <div class="merch-footer">
+              <div class="merch-price">Rp 145.000</div>
+              <a href="https://wa.me/6285811097377?text=Halo%20saya%20ingin%20memesan%20Topi%20Snapback%20Aurora" class="merch-btn" target="_blank">
+                <i class="fas fa-shopping-cart"></i> Pesan
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUK 3 -->
+        <div class="merch-card fade-in">
+          <div class="merch-img">
+            <img src="img/Kaos BB V2 warna putih.jpeg">
+             <span class="merch-badge">New</span>
+            <div class="merch-qr-overlay">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?data=https://wa.me/6285811097377&size=200x200&color=64FFDA&bgcolor=0A192F" alt="QR Code Pembelian" />
+              <span>Scan untuk Beli</span>
+            </div>
+          </div>
+          <div class="merch-info">
+            <div class="merch-name">Kaos BB V2 </div>
+            <div class="merch-desc">Kaos premium oversized, bahan cotton combed 30s warna putih. Tersedia size S — XXL.</div>
+            <div class="merch-footer">
+              <div class="merch-price">Rp 85.000</div>
+              <a href="https://wa.me/6285811097377?text=Halo%20saya%20ingin%20memesan%20EP%20Fisik%20Into%20The%20Void" class="merch-btn" target="_blank">
+                <i class="fas fa-shopping-cart"></i> Pesan
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUK 4 -->
+        <div class="merch-card fade-in">
+          <div class="merch-img">
+            <i class="fas fa-bag-shopping merch-icon-placeholder"></i>
+            <span class="merch-badge">New</span>
+            <div class="merch-qr-overlay">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?data=https://wa.me/6285811097377&size=200x200&color=64FFDA&bgcolor=0A192F" alt="QR Code Pembelian" />
+              <span>Scan untuk Beli</span>
+            </div>
+          </div>
+          <div class="merch-info">
+            <div class="merch-name">Tote Bag Void</div>
+            <div class="merch-desc">Canvas tote bag sablon satu sisi, ukuran 35×40cm. Cocok untuk hari-hari kamu.</div>
+            <div class="merch-footer">
+              <div class="merch-price">Rp 75.000</div>
+              <a href="https://wa.me/6285811097377?text=Halo%20saya%20ingin%20memesan%20Tote%20Bag%20Void" class="merch-btn" target="_blank">
+                <i class="fas fa-shopping-cart"></i> Pesan
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /merch-grid -->
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       KONTAK & SOSIAL MEDIA
+       EDIT: Ganti nomor WA, link Instagram, TikTok, YouTube, Spotify
+  ============================================================ -->
+  <section id="kontak">
+    <div class="container">
+      <div class="contact-inner fade-in">
+        <p class="section-label">Hubungi Kami</p>
+        <h2 class="section-title">Let's Connect</h2>
+        <div class="section-divider"></div>
+
+        <p class="contact-desc">
+          Ada pertanyaan soal merchandise, booking show, atau kolaborasi?<br/>
+          Jangan ragu untuk menghubungi kami langsung. Kami siap merespons!
+        </p>
+
+        <!-- EDIT: Ganti nomor WA dan pesan default -->
+        <!-- Format: https://wa.me/62NOMORHP?text=PESAN -->
+        <a
+          href="https://wa.me/6285811097377?text=Halo%20BLUE%20Void%2C%20BAND%20tertarik%20untuk%20beli%20merchandise"
+          class="whatsapp-btn"
+          target="_blank"
+          rel="noopener"
+        >
+          <i class="fab fa-whatsapp"></i>
+          Chat via WhatsApp
+        </a>
+
+        <div class="contact-or">atau temukan kami di</div>
+
+        <!-- Sosial media links -->
+        <div class="social-links">
+
+          <!-- EDIT: Ganti href="#" dengan link Instagram band kamu -->
+          <!-- Contoh: href="https://instagram.com/auroravoidband" -->
+          <a href="#" class="social-link instagram" target="_blank" rel="noopener" title="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+          <!-- EDIT: Ganti href="#" dengan link TikTok band kamu -->
+          <!-- Contoh: href="https://tiktok.com/@auroravoidband" -->
+          <a href="#" class="social-link tiktok" target="_blank" rel="noopener" title="TikTok">
+            <i class="fab fa-tiktok"></i>
+          </a>
+
+          <!-- EDIT: Ganti href="#" dengan link YouTube band kamu -->
+          <a href="#" class="social-link youtube" target="_blank" rel="noopener" title="YouTube">
+            <i class="fab fa-youtube"></i>
+          </a>
+
+          <!-- EDIT: Ganti href="#" dengan link Spotify band kamu -->
+          <a href="#" class="social-link spotify" target="_blank" rel="noopener" title="Spotify">
+            <i class="fab fa-spotify"></i>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+       EDIT: Ganti nama band dan tahun
+  ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-logo">BLUE<span>BAND</span></div>
+      <p>© 2026 BLUEBAND. All rights reserved. Made with ♥ in Jakarta.</p>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+       1. Navbar scroll effect
+       2. Mobile menu toggle
+       3. Fade-in on scroll (IntersectionObserver)
+  ============================================================ -->
+  <script>
+    // --- 1. Navbar berubah saat di-scroll ---
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // --- 2. Mobile menu hamburger toggle ---
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      // Cegah scroll body saat menu terbuka
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+
+    // Tutup mobile menu saat link diklik
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // --- 3. Fade-in animasi saat elemen masuk viewport ---
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.12, rootMargin: '0px 0px -50px 0px' };
+
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry, i) => {
+        if (!entry.isIntersecting) return;
+        // Stagger delay untuk elemen grid (kartu anggota, merch)
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 80);
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    faders.forEach(fader => appearOnScroll.observe(fader));
+
+    // --- 4. Active nav link highlight saat scroll ---
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.style.color = link.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+      });
+    });
+  </script>
+
+</body>
+</html>
